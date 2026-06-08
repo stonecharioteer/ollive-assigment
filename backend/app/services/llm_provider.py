@@ -3,6 +3,8 @@ from typing import AsyncIterator
 
 
 class LlmProvider(ABC):
+    """Abstract base class for LLM provider integrations."""
+
     @abstractmethod
     async def generate(
         self,
@@ -29,9 +31,11 @@ class LlmProvider(ABC):
     @property
     @abstractmethod
     def name(self) -> str:
+        """Return the provider's unique name."""
         ...
     
     @property
     @abstractmethod
     def default_base_url(self) -> str:
+        """Return the provider's default API base URL."""
         ...

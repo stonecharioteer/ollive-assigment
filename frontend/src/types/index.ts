@@ -1,3 +1,6 @@
+/**
+ * Represents a single message in a conversation.
+ */
 export interface Message {
   id: string
   role: 'user' | 'assistant' | 'system'
@@ -10,6 +13,9 @@ export interface Message {
   created_at: string
 }
 
+/**
+ * Represents a conversation with its metadata.
+ */
 export interface Conversation {
   id: string
   title: string
@@ -22,6 +28,9 @@ export interface Conversation {
   messages?: Message[]
 }
 
+/**
+ * Represents a configured LLM provider.
+ */
 export interface ProviderSetting {
   id: string
   provider: string
@@ -32,11 +41,17 @@ export interface ProviderSetting {
   updated_at: string
 }
 
+/**
+ * Response payload containing provider settings.
+ */
 export interface SettingsResponse {
   providers: ProviderSetting[]
   active_provider: string | null
 }
 
+/**
+ * Payload for sending a chat request.
+ */
 export interface ChatRequest {
   conversation_id?: string
   message: string
@@ -44,12 +59,18 @@ export interface ChatRequest {
   provider?: string
 }
 
+/**
+ * Response returned after initiating a chat message.
+ */
 export interface ChatResponse {
   conversation_id: string
   message_id: string
   status: string
 }
 
+/**
+ * Aggregated metrics for a given time period.
+ */
 export interface Metrics {
   period: string
   total_requests: number
@@ -63,6 +84,9 @@ export interface Metrics {
   tokens_per_minute: number
 }
 
+/**
+ * A single latency data point for charting.
+ */
 export interface LatencyDataPoint {
   timestamp: string
   avg_latency_ms: number
@@ -70,12 +94,18 @@ export interface LatencyDataPoint {
   request_count: number
 }
 
+/**
+ * Breakdown of errors by type.
+ */
 export interface ErrorBreakdown {
   error_type: string
   count: number
   percentage: number
 }
 
+/**
+ * Comparison statistics for a provider/model combination.
+ */
 export interface ProviderComparison {
   provider: string
   model: string

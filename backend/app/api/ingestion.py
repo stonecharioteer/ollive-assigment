@@ -17,6 +17,7 @@ async def ingest_log(
     payload: IngestionPayload,
     db: AsyncSession = Depends(get_db),
 ):
+    """Ingest an external inference log entry into the database."""
     log_entry = InferenceLog(
         id=uuid.uuid4(),
         conversation_id=payload.conversation_id,

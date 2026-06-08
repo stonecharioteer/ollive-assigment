@@ -4,6 +4,7 @@ from pythonjsonlogger import jsonlogger
 
 
 def setup_logging(log_level: str = "info"):
+    """Configure structured JSON logging for the application."""
     log_handler = logging.StreamHandler(sys.stdout)
     formatter = jsonlogger.JsonFormatter(
         "%(asctime)s %(levelname)s %(name)s %(message)s"

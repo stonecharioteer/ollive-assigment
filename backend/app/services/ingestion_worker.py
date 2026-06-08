@@ -78,6 +78,7 @@ def run_worker():
     logger.info(f"Subscribed to Redis channel: {CHANNEL}")
     
     def shutdown(signum, frame):
+        """Gracefully stop the worker on OS signals."""
         logger.info("Shutting down worker...")
         pubsub.unsubscribe()
         pubsub.close()

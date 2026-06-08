@@ -10,12 +10,16 @@ logger = logging.getLogger(__name__)
 
 
 class OpenAiProvider(LlmProvider):
+    """Concrete LLM provider for the OpenAI API."""
+
     @property
     def name(self) -> str:
+        """Return the provider's unique name."""
         return "openai"
     
     @property
     def default_base_url(self) -> str:
+        """Return the provider's default API base URL."""
         return "https://api.openai.com/v1"
     
     async def generate(
@@ -27,6 +31,7 @@ class OpenAiProvider(LlmProvider):
         stream: bool = True,
         **kwargs,
     ) -> AsyncIterator[str]:
+        """Stream chat completion tokens from OpenAI."""
         url = f"{(base_url or self.default_base_url).rstrip('/')}/chat/completions"
         headers = {
             "Authorization": f"Bearer {api_key}",
@@ -67,6 +72,7 @@ class OpenAiProvider(LlmProvider):
                             logger.warning(f"Failed to parse SSE event: {data}")
     
     async def validate_key(self, api_key: str, base_url: str | None = None) -> bool:
+        """Validate the OpenAI API key by listing models."""
         url = f"{(base_url or self.default_base_url).rstrip('/')}/models"
         headers = {
             "Authorization": f"Bearer {api_key}",
@@ -81,6 +87,7 @@ class OpenAiProvider(LlmProvider):
             return False
     
     def extract_usage(self, response_data: dict) -> dict:
+        """Extract token usage from an OpenAI response payload."""
         usage = response_data.get("usage", {})
         return {
             "input": usage.get("prompt_tokens", 0),

@@ -23,6 +23,7 @@ Base = declarative_base()
 
 
 async def get_db():
+    """Yield an async database session."""
     async with AsyncSessionLocal() as session:
         try:
             yield session

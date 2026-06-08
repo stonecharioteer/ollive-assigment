@@ -8,6 +8,8 @@ from pydantic import BaseModel, Field
 # ============== Chat Schemas ==============
 
 class ChatRequest(BaseModel):
+    """Payload for initiating or continuing a chat."""
+
     conversation_id: Optional[UUID] = None
     message: str = Field(..., min_length=1)
     model: Optional[str] = None
@@ -15,32 +17,44 @@ class ChatRequest(BaseModel):
 
 
 class ChatResponse(BaseModel):
+    """Response after creating a chat message."""
+
     conversation_id: UUID
     message_id: UUID
     status: str
 
 
 class ChatMessageChunk(BaseModel):
+    """A single token chunk from a streaming response."""
+
     token: str
 
 
 class ChatMetadata(BaseModel):
+    """Token usage metadata for a chat turn."""
+
     model: str
     tokens_input: int = 0
     tokens_output: int = 0
 
 
 class ChatDone(BaseModel):
+    """Signal that a streaming response has finished."""
+
     message_id: UUID
     status: str
 
 
 class ChatError(BaseModel):
+    """Error details from a failed chat stream."""
+
     error: str
     code: str
 
 
 class CancelResponse(BaseModel):
+    """Result of cancelling an active chat stream."""
+
     status: str
     message_id: UUID
     partial_content: str
@@ -49,6 +63,8 @@ class CancelResponse(BaseModel):
 # ============== Conversation Schemas ==============
 
 class ConversationListItem(BaseModel):
+    """Summary of a conversation for listing."""
+
     id: UUID
     title: str
     model: str
@@ -59,17 +75,25 @@ class ConversationListItem(BaseModel):
     updated_at: datetime
 
     class Config:
+        """Pydantic model configuration."""
+
         from_attributes = True
 
 
 class ConversationDetail(ConversationListItem):
+    """Full conversation including its messages."""
+
     messages: list = []
 
     class Config:
+        """Pydantic model configuration."""
+
         from_attributes = True
 
 
 class ConversationListResponse(BaseModel):
+    """Paginated list of conversations."""
+
     conversations: list[ConversationListItem]
     total: int
     limit: int
@@ -77,6 +101,8 @@ class ConversationListResponse(BaseModel):
 
 
 class ResumeResponse(BaseModel):
+    """Result of resuming a previously ended conversation."""
+
     id: UUID
     status: str
     message: str
@@ -85,6 +111,8 @@ class ResumeResponse(BaseModel):
 # ============== Settings Schemas ==============
 
 class ProviderConfig(BaseModel):
+    """Configuration payload for a provider's API key and model."""
+
     provider: str
     api_key: str
     base_url: Optional[str] = None
@@ -93,6 +121,8 @@ class ProviderConfig(BaseModel):
 
 
 class ProviderConfigResponse(BaseModel):
+    """Stored provider configuration returned to the client."""
+
     id: UUID
     provider: str
     base_url: Optional[str]
@@ -102,10 +132,14 @@ class ProviderConfigResponse(BaseModel):
     updated_at: datetime
 
     class Config:
+        """Pydantic model configuration."""
+
         from_attributes = True
 
 
 class SettingsResponse(BaseModel):
+    """All provider settings and the currently active provider."""
+
     providers: list[ProviderConfigResponse]
     active_provider: Optional[str]
 
@@ -113,6 +147,8 @@ class SettingsResponse(BaseModel):
 # ============== Ingestion Schemas ==============
 
 class IngestionPayload(BaseModel):
+    """Payload for ingesting an external inference log."""
+
     conversation_id: UUID
     message_id: Optional[UUID] = None
     provider: str
@@ -128,6 +164,8 @@ class IngestionPayload(BaseModel):
 
 
 class IngestionResponse(BaseModel):
+    """Result of ingesting an inference log."""
+
     status: str
     log_id: UUID
 
@@ -135,6 +173,8 @@ class IngestionResponse(BaseModel):
 # ============== Dashboard Schemas ==============
 
 class MetricsResponse(BaseModel):
+    """Aggregated dashboard metrics for a time period."""
+
     period: str
     total_requests: int
     total_tokens: int
@@ -148,6 +188,8 @@ class MetricsResponse(BaseModel):
 
 
 class LatencyDataPoint(BaseModel):
+    """Latency statistics for a single time bucket."""
+
     timestamp: str
     avg_latency_ms: float
     p95_latency_ms: float
@@ -155,27 +197,37 @@ class LatencyDataPoint(BaseModel):
 
 
 class LatencyResponse(BaseModel):
+    """Time-series latency data."""
+
     data: list[LatencyDataPoint]
 
 
 class ErrorBreakdownItem(BaseModel):
+    """Count and percentage of a specific error type."""
+
     error_type: str
     count: int
     percentage: float
 
 
 class ErrorOverTimeItem(BaseModel):
+    """Error count for a specific time bucket."""
+
     timestamp: str
     count: int
 
 
 class ErrorsResponse(BaseModel):
+    """Error summary including breakdown and time series."""
+
     total_errors: int
     error_breakdown: list[ErrorBreakdownItem]
     errors_over_time: list[ErrorOverTimeItem]
 
 
 class ProviderComparisonItem(BaseModel):
+    """Performance comparison for a provider and model."""
+
     provider: str
     model: str
     request_count: int
@@ -185,12 +237,16 @@ class ProviderComparisonItem(BaseModel):
 
 
 class ProvidersResponse(BaseModel):
+    """List of provider performance comparisons."""
+
     providers: list[ProviderComparisonItem]
 
 
 # ============== Health ==============
 
 class HealthResponse(BaseModel):
+    """System health status."""
+
     status: str
     version: str = "1.0.0"
     database: str

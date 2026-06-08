@@ -21,6 +21,26 @@ repos:
         stages: [commit-msg]
         args: []
 
+  # Python docstring check
+  - repo: local
+    hooks:
+      - id: check-python-docstrings
+        name: Check Python docstrings
+        entry: python scripts/check_python_docstrings.py
+        language: system
+        files: ^backend/.*\.py$
+        pass_filenames: true
+
+  # TypeScript docstring check
+  - repo: local
+    hooks:
+      - id: check-ts-docstrings
+        name: Check TS docstrings
+        entry: node scripts/check_ts_docstrings.js
+        language: system
+        files: ^frontend/.*\.(ts|tsx)$
+        pass_filenames: true
+
   # Python linting and formatting (ruff)
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.8.0

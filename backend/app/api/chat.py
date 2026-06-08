@@ -27,6 +27,7 @@ async def create_chat(
     request: ChatRequest,
     db: AsyncSession = Depends(get_db),
 ):
+    """Create a new chat message and return the conversation details."""
     # Get or create conversation
     if request.conversation_id:
         result = await db.execute(
@@ -75,6 +76,7 @@ async def stream_chat(
     conversation_id: UUID,
     db: AsyncSession = Depends(get_db),
 ):
+    """Stream assistant tokens for a conversation using Server-Sent Events."""
     result = await db.execute(
         select(Conversation).where(Conversation.id == conversation_id)
     )
@@ -124,6 +126,7 @@ async def stream_chat(
     client = LlmClient(provider)
     
     async def event_generator():
+        """Stream LLM tokens and completion metadata to the client via SSE."""
         tokens = []
         metadata = {}
         
@@ -194,6 +197,7 @@ async def cancel_chat(
     conversation_id: UUID,
     db: AsyncSession = Depends(get_db),
 ):
+    """Cancel an active streaming chat and return partial content."""
     result = await db.execute(
         select(Conversation).where(Conversation.id == conversation_id)
     )

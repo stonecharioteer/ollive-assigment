@@ -16,6 +16,7 @@ redis_client: aioredis.Redis | None = None
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    """Manage application lifespan, including database and Redis setup."""
     setup_logging(settings.log_level)
     
     # Create tables (for dev; in production use Alembic)

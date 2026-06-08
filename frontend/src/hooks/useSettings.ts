@@ -2,6 +2,9 @@ import { useState, useEffect, useCallback } from 'react'
 import { getSettings, saveProviderConfig, deleteProvider } from '../services/api'
 import type { ProviderSetting } from '../types'
 
+/**
+ * Hook for managing provider settings, including loading, saving, and deleting configurations.
+ */
 export function useSettings() {
   const [providers, setProviders] = useState<ProviderSetting[]>([])
   const [activeProvider, setActiveProvider] = useState<string | null>(null)

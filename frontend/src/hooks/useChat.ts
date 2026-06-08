@@ -9,6 +9,9 @@ interface UseChatReturn {
   currentConversationId: string | null
 }
 
+/**
+ * Hook for managing chat state, sending messages, and handling SSE streams.
+ */
 export function useChat(): UseChatReturn {
   const [messages, setMessages] = useState<Array<{ role: string; content: string }>>([])
   const [isStreaming, setIsStreaming] = useState(false)

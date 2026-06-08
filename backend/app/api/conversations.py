@@ -24,6 +24,7 @@ async def list_conversations(
     status_filter: str | None = None,
     db: AsyncSession = Depends(get_db),
 ):
+    """List paginated conversations with optional status filtering."""
     query = select(Conversation)
     
     if status_filter:
@@ -61,6 +62,7 @@ async def get_conversation(
     conversation_id: UUID,
     db: AsyncSession = Depends(get_db),
 ):
+    """Retrieve a single conversation including its messages."""
     result = await db.execute(
         select(Conversation).where(Conversation.id == conversation_id)
     )
@@ -80,6 +82,7 @@ async def resume_conversation(
     conversation_id: UUID,
     db: AsyncSession = Depends(get_db),
 ):
+    """Resume a previously ended conversation."""
     result = await db.execute(
         select(Conversation).where(Conversation.id == conversation_id)
     )
@@ -106,6 +109,7 @@ async def delete_conversation(
     conversation_id: UUID,
     db: AsyncSession = Depends(get_db),
 ):
+    """Delete a conversation and all its messages."""
     result = await db.execute(
         select(Conversation).where(Conversation.id == conversation_id)
     )

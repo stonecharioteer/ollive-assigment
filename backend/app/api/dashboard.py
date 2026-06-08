@@ -25,6 +25,7 @@ router = APIRouter()
 
 
 def parse_period(period: str) -> datetime:
+    """Convert a period shorthand into a UTC datetime boundary."""
     now = datetime.now(timezone.utc)
     deltas = {
         "1h": timedelta(hours=1),
@@ -40,6 +41,7 @@ async def get_metrics(
     period: str = "24h",
     db: AsyncSession = Depends(get_db),
 ):
+    """Return aggregated inference metrics for the selected period."""
     since = parse_period(period)
     
     # Total requests
@@ -119,6 +121,7 @@ async def get_latency(
     granularity: str = "5m",
     db: AsyncSession = Depends(get_db),
 ):
+    """Return time-series latency data for the selected period."""
     since = parse_period(period)
     
     # For simplicity, bucket by hour
@@ -152,6 +155,7 @@ async def get_errors(
     period: str = "24h",
     db: AsyncSession = Depends(get_db),
 ):
+    """Return error breakdown and time-series error counts."""
     since = parse_period(period)
     
     # Total errors
@@ -229,6 +233,7 @@ async def get_provider_comparison(
     period: str = "24h",
     db: AsyncSession = Depends(get_db),
 ):
+    """Return per-provider performance comparisons."""
     since = parse_period(period)
     
     result = await db.execute(

@@ -18,10 +18,13 @@ from app.database import Base
 
 
 def utc_now():
+    """Return the current UTC datetime."""
     return datetime.now(timezone.utc)
 
 
 class Conversation(Base):
+    """A chat conversation thread."""
+
     __tablename__ = "conversations"
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -46,6 +49,7 @@ class Conversation(Base):
     )
 
     def to_dict(self, include_messages: bool = False):
+        """Return a dictionary representation of the conversation."""
         data = {
             "id": str(self.id),
             "title": self.title,
@@ -62,6 +66,8 @@ class Conversation(Base):
 
 
 class Message(Base):
+    """A single message within a conversation."""
+
     __tablename__ = "messages"
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -88,6 +94,7 @@ class Message(Base):
     )
 
     def to_dict(self):
+        """Return a dictionary representation of the message."""
         return {
             "id": str(self.id),
             "role": self.role,
@@ -102,6 +109,8 @@ class Message(Base):
 
 
 class InferenceLog(Base):
+    """A log entry capturing LLM inference metadata."""
+
     __tablename__ = "inference_logs"
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -132,6 +141,7 @@ class InferenceLog(Base):
     conversation = relationship("Conversation", back_populates="inference_logs")
 
     def to_dict(self):
+        """Return a dictionary representation of the inference log."""
         return {
             "id": str(self.id),
             "message_id": str(self.message_id) if self.message_id else None,
@@ -151,6 +161,8 @@ class InferenceLog(Base):
 
 
 class ProviderSetting(Base):
+    """Stored configuration and encrypted API key for a provider."""
+
     __tablename__ = "provider_settings"
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -164,6 +176,7 @@ class ProviderSetting(Base):
     updated_at = Column(DateTime(timezone=True), default=utc_now, onupdate=utc_now)
 
     def to_dict(self, mask_key: bool = True):
+        """Return a dictionary representation of the provider setting."""
         return {
             "id": str(self.id),
             "provider": self.provider,

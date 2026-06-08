@@ -2,6 +2,9 @@ import { useState, useEffect, useCallback } from 'react'
 import { getMetrics, getLatency, getErrors, getProviderComparison } from '../services/api'
 import type { Metrics, LatencyDataPoint, ErrorBreakdown, ProviderComparison } from '../types'
 
+/**
+ * Hook for fetching and polling dashboard metrics, latency, errors, and provider comparisons.
+ */
 export function useDashboard() {
   const [metrics, setMetrics] = useState<Metrics | null>(null)
   const [latencyData, setLatencyData] = useState<LatencyDataPoint[]>([])

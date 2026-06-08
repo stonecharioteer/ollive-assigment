@@ -5,6 +5,8 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
+    """Application settings loaded from environment variables."""
+
     app_env: str = "development"
     log_level: str = "info"
 
@@ -15,10 +17,13 @@ class Settings(BaseSettings):
     encryption_key: str = "demo-encryption-key-change-in-production"
 
     class Config:
+        """Pydantic configuration for settings loading."""
+
         env_file = ".env"
         env_file_encoding = "utf-8"
 
 
 @lru_cache
 def get_settings() -> Settings:
+    """Return cached application settings."""
     return Settings()

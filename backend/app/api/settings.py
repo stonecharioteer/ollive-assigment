@@ -32,6 +32,7 @@ def _decrypt(text: str) -> str:
 
 @router.get("/settings", response_model=SettingsResponse)
 async def get_settings(db: AsyncSession = Depends(get_db)):
+    """Return all provider settings and the active provider."""
     result = await db.execute(select(ProviderSetting))
     providers = result.scalars().all()
     
@@ -59,6 +60,7 @@ async def create_or_update_settings(
     config: ProviderConfig,
     db: AsyncSession = Depends(get_db),
 ):
+    """Create or update a provider configuration and API key."""
     # Check if provider already exists
     result = await db.execute(
         select(ProviderSetting).where(ProviderSetting.provider == config.provider)
@@ -102,6 +104,7 @@ async def create_or_update_settings(
 
 @router.delete("/settings/{provider}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_provider(provider: str, db: AsyncSession = Depends(get_db)):
+    """Remove a provider configuration."""
     result = await db.execute(
         select(ProviderSetting).where(ProviderSetting.provider == provider)
     )

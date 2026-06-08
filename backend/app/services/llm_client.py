@@ -95,10 +95,12 @@ class LlmClient:
             yield "", metadata
     
     async def validate(self, api_key: str, base_url: str | None = None) -> bool:
+        """Validate the provider's API key and base URL."""
         return await self.provider.validate_key(api_key, base_url)
 
 
 def get_provider(name: str) -> LlmProvider:
+    """Return a registered provider instance by name."""
     provider = PROVIDERS.get(name)
     if not provider:
         raise ValueError(f"Unknown provider: {name}. Available: {list(PROVIDERS.keys())}")

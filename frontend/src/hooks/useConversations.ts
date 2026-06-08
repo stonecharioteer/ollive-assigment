@@ -2,6 +2,9 @@ import { useState, useEffect, useCallback } from 'react'
 import { getConversations, deleteConversation, resumeConversation } from '../services/api'
 import type { Conversation } from '../types'
 
+/**
+ * Hook for managing the conversation list, loading, deletion, and resume operations.
+ */
 export function useConversations() {
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [loading, setLoading] = useState(false)
